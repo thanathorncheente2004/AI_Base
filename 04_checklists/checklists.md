@@ -27,3 +27,4 @@
 - **ความปลอดภัย & สิทธิ์การเข้าถึง:** เช็ก CORS, Rate Limit, การตรวจสิทธิ์ (AuthZ) ของ API เส้นใหม่ และปิดโหมด Debug ทั้งหมด
 - **ระบบเฝ้าระวัง (Monitoring & Logs):** ตั้งค่า Error Tracking (เช่น Sentry) และ Health Check endpoint พร้อมแจ้งเตือนเมื่อระบบมีปัญหา
 - **แผนถอยกลับ (Rollback Plan):** รู้วิธีดึงระบบกลับไปเวอร์ชันก่อนหน้าได้ทันที (รวมขั้นตอน Smoke Test หลัง Deploy) หากปล่อยไปแล้วพบปัญหาร้ายแรง
+- **เครื่องมือช่วยค้นบริบท (Optional):** หากโปรเจกต์ขนาดกลาง–ใหญ่ ให้อ้างอิง `AI_Base/03_workflows/graphify-optional.md` และตั้ง `.gitignore` สำหรับ output ของกราฟ

@@ -2,19 +2,21 @@
 
 วางโฟลเดอร์นี้ไว้ใน repo เพื่อใช้เป็นมาตรฐานกลางร่วมกันระหว่างคนและ AI Agent
 
-## ลำดับการอ่านสำหรับ AI
-1. `00_core/rules.md` — กฎเหล็ก ข้อห้าม และรูปแบบรายงานหลังจบงาน
-2. `01_architecture/architecture.md` — เส้นแบ่งชั้นข้อมูล มาตรฐาน API และ DB
-3. `02_ui_ux/ui-ux.md` — Tokens, Dark Mode, Component กลาง และ 5 States
-4. `03_workflows/workflows.md` — Plan -> Execute, Vertical Slice และ Safe Bug Fixing
-5. `05_stacks/<preset>.md` — เลือกตามสแต็กของโปรเจกต์
-6. `06_project_init/project-spec.template.md` — คัดลอกไปเป็นสเปกของงาน/Slice ปัจจุบัน
-7. `04_checklists/checklists.md` — ตรวจก่อนเริ่มงาน ก่อน Merge และก่อน Deploy
+## ไฟล์เสริมในชุด
+- `02_ui_ux/workspace-standards.md` — Layout, 24h time, status highlight, Micro-interaction และ motion
+- `02_ui_ux/ui-ux-pro-max-optional.md` — แนวทางเสริมตอนออกแบบหน้าใหม่
+- `03_workflows/bootstrap-foundation.md` — Audit -> ขออนุมัติ -> Scaffold ก่อนเริ่มฟีเจอร์
+- `03_workflows/delivery-and-qa.md` — Verification, migration order และ task guard
+- `03_workflows/discovery-docs-playbook.md` — แม่แบบ 6 เอกสาร `docs/` + `CHANGE_LOG.md`
+- `03_workflows/graphify-optional.md` — ตัวช่วยไล่ dependency สำหรับโปรเจกต์ใหญ่
+- `06_project_init/docs-6-pack.template.md` — สรุปแม่แบบเปล่าสำหรับคัดลอกเข้า `docs/`
+
+## ข้อควรระวัง
+- ห้ามใส่ความลับ, `.env`, backup SQL หรือ spec ภายในที่เปิดเผยไม่ได้ลงใน repo ที่เป็น Public
 
 ## กติกาการใช้งาน
 - อัปเดต `project-spec` ทุกครั้งที่เปลี่ยน Slice หรือเพิ่มข้อห้ามของโปรเจกต์
 - ห้ามแก้ไฟล์ใน `00_core` – `05_stacks` กลางคันเพื่อแก้บั๊กเฉพาะโปรเจกต์ เว้นแต่ตั้งใจอัปเดต Playbook ทั้งชุด
-
 
 ## โครงสร้างโปรเจค
 AI_Base/
