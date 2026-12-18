@@ -19,3 +19,17 @@
 ## 4. React & State Management
 - ใช้ **TanStack Query** จัดการ Server State และ Caching ห้ามยิง API ใน `useEffect` เปล่า ๆ
 - ยึด `npm run build` / `typecheck` และ `npx wrangler deploy` (หรือตามสคริปต์ของโปรเจกต์) เป็นเกณฑ์ตรวจก่อนปล่อย
+
+## 5. Boundaries & RPC
+- `shared/` (หรือ `packages/schemas/`) เป็น Single Source of Truth สำหรับ Zod schemas, types, enums และ constants
+- ห้าม import runtime code จากฝั่ง Server เข้า Client ยกเว้น `import type { AppType }` สำหรับ `hc<AppType>()`
+- ใช้ `@hono/zod-validator` ใน routes และแยก business logic / DB query ไปไว้ใน `*.service.ts`
+- อ่าน bindings/env ผ่าน `c.env` เท่านั้น (ห้ามใช้ `process.env`); ตรวจ auth/role และ resource/product access ฝั่ง Server เสมอ
+
+## 6. Data & TanStack Query
+- ใช้ TanStack Query (`useQuery`, `useMutation`, invalidate) สำหรับ server state; ห้ามยิง API ใน `useEffect` เปล่า ๆ
+- Database (D1 + Drizzle): schema แยกตาม domain และ re-export ที่ `index.ts`; ตรวจ SQL ที่ `drizzle-kit generate` ก่อน apply เสมอ
+
+## 7. Styling & Routing
+- Tailwind v4: เพิ่ม token ใน `@theme inline` (ไม่พึ่ง `tailwind.config.js` เก่า)
+- SPA fallback ให้ router/assets config จัดการ อย่าเขียน catch-all คืน `index.html` ทับ `/api/*` และ `/health`
